@@ -35,8 +35,9 @@ public class ProductionCameraConfig {
   /* ---- TAG CAM ---- */
   // Placeholder apriltag limelight so pose estimation can be simmed. The BunnyBots tags are only
   // 12.75" off the ground so keep this low and level
-  public final CameraConfiguration cameraConfigTags =
-      CameraConfiguration.makeLimelight4Config("limelight-tags")
+  // FIXME get real numbers
+  public final CameraConfiguration cameraConfigLeft =
+      CameraConfiguration.makeLimelight4Config("limelight-left")
           .withCameraOffset(
               new Transform3d(
                   new Translation3d(Units.inchesToMeters(-12), 0, Units.inchesToMeters(12)),
@@ -46,26 +47,48 @@ public class ProductionCameraConfig {
           .withDisabledIMUMode(DISABLED_IMU_MODE)
           .withEnabledIMUMode(ENABLED_IMU_MODE);
 
-  public final SimulatedCameraConfiguration simConfigTags =
-      new SimulatedCameraConfiguration(cameraConfigTags)
+  public final SimulatedCameraConfiguration simConfigLeft =
+      new SimulatedCameraConfiguration(cameraConfigLeft)
           .withFramerate(SIM_CAMERA_FPS)
           .withCalibrationError(0, 0)
           .withCameraLatency(SIM_CAMERA_LATENCY_MS, SIM_CAMERA_LATENCY_STDDEV_MS)
           .withPoseNoise(SIM_POSE_NOISE_TRANSLATION_M, SIM_POSE_NOISE_ROTATION_RAD)
           .withLatencyVariation(SIM_LATENCY_VARIATION_MS);
 
+    public final CameraConfiguration cameraConfigRight =
+      CameraConfiguration.makeLimelight4Config("limelight-right")
+          .withCameraOffset(
+              new Transform3d(
+                  new Translation3d(Units.inchesToMeters(-12), 0, Units.inchesToMeters(12)),
+                  new Rotation3d(0, 0, Units.degreesToRadians(180))))
+          .withDisabledThrottleValue(DISABLED_THROTTLE)
+          .withEnabledThrottleValue(ENABLED_THROTTLE)
+          .withDisabledIMUMode(DISABLED_IMU_MODE)
+          .withEnabledIMUMode(ENABLED_IMU_MODE);
+
+  public final SimulatedCameraConfiguration simConfigRight =
+      new SimulatedCameraConfiguration(cameraConfigRight)
+          .withFramerate(SIM_CAMERA_FPS)
+          .withCalibrationError(0, 0)
+          .withCameraLatency(SIM_CAMERA_LATENCY_MS, SIM_CAMERA_LATENCY_STDDEV_MS)
+          .withPoseNoise(SIM_POSE_NOISE_TRANSLATION_M, SIM_POSE_NOISE_ROTATION_RAD)
+          .withLatencyVariation(SIM_LATENCY_VARIATION_MS);
+
+
   /* ---- CONE CAM ---- */
   // Limelight 3A running the cone stack pipeline, not part of the apriltag vision subsystem
+  /** <b>UNUSED</b> config for a limelight 3A for cone detection 
+   * (kept in bcuz I don't have time to gut this system properly -Ash) */
   public final CameraConfiguration cameraConfigCones =
-      CameraConfiguration.makeLimelight3AConfig("limelight-cones")
+      CameraConfiguration.makeLimelight3AConfig("limelight-cones-not-real")
           .withCameraOffset(
               new Transform3d(
                   new Translation3d(Units.inchesToMeters(12), 0, Units.inchesToMeters(12)),
                   new Rotation3d()));
 
   /** Apriltag cameras in the order their IO gets created */
-  public final List<CameraConfiguration> cameraConfigurations = List.of(cameraConfigTags);
+  public final List<CameraConfiguration> cameraConfigurations = List.of(cameraConfigLeft);
 
   /** Simulated apriltag cameras, same order as {@link #cameraConfigurations} */
-  public final List<SimulatedCameraConfiguration> simConfigurations = List.of(simConfigTags);
+  public final List<SimulatedCameraConfiguration> simConfigurations = List.of(simConfigLeft);
 }
