@@ -16,7 +16,7 @@ import java.util.List;
 // TODO pretty much everything here is a placeholder
 /** {@link RobotConfiguration} for the production robot */
 public class ProductionConfig extends RobotConfiguration {
-  private static final String ROBOT_NAME = "Timothy";
+  private static final String ROBOT_NAME = "Bimothy";
 
   private static final String DRIVETRAIN_BUS_NAME = "Clyde";
   private static final String PRIMARY_BUS_NAME = "rio";
@@ -77,12 +77,12 @@ public class ProductionConfig extends RobotConfiguration {
   }
 
   @Override
-  public CameraConfiguration getConeCameraConfiguration() {
-    return CAMERA_CONFIG.cameraConfigCones;
+  public ConeIntakeConfiguration getConeIntakeConfiguration() {
+    return CONE_CONFIG.intakeConfiguration;
   }
 
   @Override
-  public ConeIntakeConfiguration getConeIntakeConfiguration() {
-    return CONE_CONFIG.intakeConfiguration;
+  public CameraConfiguration getConeCameraConfiguration() {
+    return CAMERA_CONFIG.cameraConfigCones;
   }
 }
