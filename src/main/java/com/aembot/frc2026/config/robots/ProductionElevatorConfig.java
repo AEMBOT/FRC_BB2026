@@ -122,7 +122,7 @@ public class ProductionElevatorConfig {
       // future me: don't do that, stupid
       (ElevatorConfiguration<TalonFXConfiguration>)
           new ElevatorConfiguration<TalonFXConfiguration>()
-              .withStartPosM(MIN_HEIGHT_METERS)
+              .withStartPos(MIN_HEIGHT_METERS)
               .withLeaderConfig(LEAD_MOTOR_CONFIG)
               .withLeaderSimConfig(LEAD_SIM_CONFIG)
               .withFollowerConfigs(

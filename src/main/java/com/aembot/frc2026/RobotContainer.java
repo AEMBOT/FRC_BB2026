@@ -11,6 +11,7 @@ import com.aembot.frc2026.constants.field.FieldBB2026;
 import com.aembot.frc2026.state.RobotStateYearly;
 import com.aembot.frc2026.state.SimulatedRobotStateYearly;
 import com.aembot.frc2026.subsystems.SubsystemFactory;
+import com.aembot.frc2026.subsystems.elevator.ElevatorSubsystem;
 import com.aembot.frc2026.util.AutoHelper;
 import com.aembot.lib.constants.RuntimeConstants.RuntimeMode;
 import com.aembot.lib.core.RobotContainerBase;
@@ -39,6 +40,8 @@ public class RobotContainer extends RobotContainerBase {
   /* ---- DRIVETRAIN ---- */
   private final DriveSubsystem driveSubsystem = SubsystemFactory.createDriveSubsystem();
 
+  private final ElevatorSubsystem elevatorSubsystem = SubsystemFactory.createElevatorSubsystem();
+
   private final CommandFactory commandFactory;
 
   /* ---- VISION ---- */
@@ -49,7 +52,7 @@ public class RobotContainer extends RobotContainerBase {
   public RobotContainer(LoggedRobot robot) {
     super(robot);
 
-    this.commandFactory = new CommandFactory(driveSubsystem);
+    this.commandFactory = new CommandFactory(driveSubsystem, elevatorSubsystem);
 
     if (RobotRuntimeConstants.MODE == RuntimeMode.SIM) {
       SimulatedRobotStateYearly.get()

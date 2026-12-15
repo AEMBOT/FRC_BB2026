@@ -63,10 +63,20 @@ public final class CommandFactory {
   }
 
   /**
-   * Shrimple command to move the arm to the given target pose, pulling the elbow into stow first.
+   * Gets whether or not all the arm joints have reached their setpoints.
+   */
+  private boolean getArmAtTargets() {
+    // FIXME add elbow
+    return RobotStateYearly.get().getElevatorState().atTarget.get();
+  }
+
+  /**
+   * Shrimple command to move the arm to the given target pose
    *
    * @param targetPose
    * @return
    */
-  public Command armToPose(ArmPosition targetPose) {}
+  public Command armToPose(ArmPosition targetPose) {
+    elevatorSubsystem.smartPositionSetpointCommand(() -> targetPose.elevatorHeightM);
+  }
 }

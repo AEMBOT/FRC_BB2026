@@ -13,14 +13,22 @@ import java.util.List;
 public class ElevatorConfiguration<C> extends MotorFollowersConfiguration<C> {
   public Double kStartPosM;
 
+  /** +/- tolerance in units for having reached the target. See {@link com.aembot.lib.state.subsystems.elevator.ElevatorState#atTarget}. */
+  public Double kTargetTolerance;
+
   /**
    * Sets the position the elevator should assume itself in at init.
    *
-   * @param startPositionMeters The height of starting config in meters.
+   * @param startPositionUnits The height of starting config in units.
    * @return This {@link ElevatorConfiguration} for chaining.
    */
-  public ElevatorConfiguration<C> withStartPosM(Double startPositionMeters) {
-    this.kStartPosM = startPositionMeters;
+  public ElevatorConfiguration<C> withStartPos(Double startPositionUnits) {
+    this.kStartPosM = startPositionUnits;
+    return this;
+  }
+
+  public ElevatorConfiguration<C> withTolerance(Double toleranceUnits) {
+    this.kTargetTolerance = toleranceUnits;
     return this;
   }
 
@@ -37,6 +45,7 @@ public class ElevatorConfiguration<C> extends MotorFollowersConfiguration<C> {
 
     List<String> missing = new ArrayList<>();
     if (this.kStartPosM == null) missing.add("kStartPosM");
+    if (this.kTargetTolerance == null) missing.add("kTargetTolerance");
     if (missing.size() != 0) {
       errorMsg =
           "Config for "

@@ -1,12 +1,23 @@
 package com.aembot.frc2026.subsystems;
 
+import com.aembot.frc2026.config.subsystems.elevator.ElevatorConfiguration;
 import com.aembot.frc2026.constants.RobotRuntimeConstants;
 import com.aembot.frc2026.constants.field.FieldBB2026;
 import com.aembot.frc2026.state.RobotStateYearly;
 import com.aembot.frc2026.state.SimulatedRobotStateYearly;
+import com.aembot.frc2026.subsystems.elevator.ElevatorSubsystem;
+import com.aembot.lib.config.motors.MotorFollowersConfiguration.FollowerConfiguration;
 import com.aembot.lib.config.subsystems.vision.CameraConfiguration;
 import com.aembot.lib.config.subsystems.vision.SimulatedCameraConfiguration;
 import com.aembot.lib.constants.fields.YearFieldConstantable;
+import com.aembot.lib.core.motors.interfaces.MotorIO;
+import com.aembot.lib.core.motors.io.MotorIOReplay;
+import com.aembot.lib.core.motors.io.MotorIOTalonFX;
+import com.aembot.lib.core.motors.io.MotorIOTalonFXSim;
+import com.aembot.lib.core.motors.io.containers.CompoundMotorIO;
+import com.aembot.lib.core.motors.io.containers.CompoundMotorIOReal;
+import com.aembot.lib.core.motors.io.containers.CompoundMotorIOReplay;
+import com.aembot.lib.core.motors.io.containers.CompoundMotorIOSim;
 import com.aembot.lib.subsystems.aprilvision.AprilVisionSubsystem;
 import com.aembot.lib.subsystems.aprilvision.interfaces.AprilCameraIO;
 import com.aembot.lib.subsystems.aprilvision.io.AprilCameraReplayIO;
@@ -16,6 +27,7 @@ import com.aembot.lib.subsystems.drive.DriveSubsystem;
 import com.aembot.lib.subsystems.drive.io.DrivetrainHardwareIO;
 import com.aembot.lib.subsystems.drive.io.DrivetrainIOReplay;
 import com.aembot.lib.subsystems.drive.io.DrivetrainSimIO;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform3d;
@@ -89,5 +101,37 @@ public class SubsystemFactory {
     }
 
     return new AprilVisionSubsystem(RobotStateYearly.get(), cameraIOs);
+  }
+
+  public static ElevatorSubsystem createElevatorSubsystem() {
+    ElevatorConfiguration<TalonFXConfiguration> config =
+        RobotRuntimeConstants.ROBOT_CONFIG.getElevatorConfiguration();
+    FollowerConfiguration<TalonFXConfiguration> followerConf =
+        RobotRuntimeConstants.ROBOT_CONFIG.getElevatorConfiguration().followerConfigurations.get(0);
+
+    CompoundMotorIO<MotorIO> compoundIO;
+
+    MotorIO leadMotor;
+    MotorIO followerMotor;
+    switch (RobotRuntimeConstants.MODE) {
+      case SIM:
+        leadMotor = new MotorIOTalonFXSim(config.leaderSimConfig);
+        followerMotor = new MotorIOTalonFXSim(followerConf.simConfig);
+        compoundIO = new CompoundMotorIOSim<>(leadMotor, followerMotor);
+        break;
+      case REPLAY:
+        leadMotor = new MotorIOReplay();
+        followerMotor = new MotorIOReplay();
+        compoundIO = new CompoundMotorIOReplay<>(leadMotor, followerMotor);
+        break;
+      case REAL:
+      default:
+        leadMotor = new MotorIOTalonFX(config.leaderConfig);
+        followerMotor = new MotorIOTalonFX(followerConf.config);
+        compoundIO = new CompoundMotorIOReal<>(leadMotor, followerMotor);
+        break;
+    }
+
+    return new ElevatorSubsystem(config, compoundIO, RobotStateYearly.get().getElevatorState());
   }
 }
