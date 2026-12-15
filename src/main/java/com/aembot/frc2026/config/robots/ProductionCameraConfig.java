@@ -55,7 +55,7 @@ public class ProductionCameraConfig {
           .withPoseNoise(SIM_POSE_NOISE_TRANSLATION_M, SIM_POSE_NOISE_ROTATION_RAD)
           .withLatencyVariation(SIM_LATENCY_VARIATION_MS);
 
-    public final CameraConfiguration cameraConfigRight =
+  public final CameraConfiguration cameraConfigRight =
       CameraConfiguration.makeLimelight4Config("limelight-right")
           .withCameraOffset(
               new Transform3d(
@@ -74,11 +74,12 @@ public class ProductionCameraConfig {
           .withPoseNoise(SIM_POSE_NOISE_TRANSLATION_M, SIM_POSE_NOISE_ROTATION_RAD)
           .withLatencyVariation(SIM_LATENCY_VARIATION_MS);
 
-
   /* ---- CONE CAM ---- */
   // Limelight 3A running the cone stack pipeline, not part of the apriltag vision subsystem
-  /** <b>UNUSED</b> config for a limelight 3A for cone detection 
-   * (kept in bcuz I don't have time to gut this system properly -Ash) */
+  /**
+   * <b>UNUSED</b> config for a limelight 3A for cone detection (kept in bcuz I don't have time to
+   * gut this system properly -Ash)
+   */
   public final CameraConfiguration cameraConfigCones =
       CameraConfiguration.makeLimelight3AConfig("limelight-cones-not-real")
           .withCameraOffset(
