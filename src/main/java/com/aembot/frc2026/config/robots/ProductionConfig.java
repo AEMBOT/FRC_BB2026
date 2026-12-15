@@ -1,6 +1,7 @@
 package com.aembot.frc2026.config.robots;
 
 import com.aembot.frc2026.config.RobotConfiguration;
+import com.aembot.frc2026.config.subsystems.elevator.ElevatorConfiguration;
 import com.aembot.frc2026.config.subsystems.intake.ConeIntakeConfiguration;
 import com.aembot.lib.config.robot.PhysicalConfiguration;
 import com.aembot.lib.config.subsystems.drive.DrivetrainConfiguration;
@@ -33,6 +34,8 @@ public class ProductionConfig extends RobotConfiguration {
 
   private static final ProductionDrivetrainConfig DRIVETRAIN_CONFIG =
       new ProductionDrivetrainConfig(PHYSICAL_CONFIGURATION, DRIVETRAIN_BUS_NAME);
+
+  private static final ProductionElevatorConfig ELEVATOR_CONFIG = new ProductionElevatorConfig();
 
   private static final ProductionCameraConfig CAMERA_CONFIG = new ProductionCameraConfig();
 
@@ -84,5 +87,10 @@ public class ProductionConfig extends RobotConfiguration {
   @Override
   public CameraConfiguration getConeCameraConfiguration() {
     return CAMERA_CONFIG.cameraConfigCones;
+  }
+
+  @Override
+  public ElevatorConfiguration<TalonFXConfiguration> getElevatorConfiguration() {
+    return ELEVATOR_CONFIG.ELEVATOR_CONFIG; // waow
   }
 }

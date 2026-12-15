@@ -2,6 +2,7 @@ package com.aembot.frc2026.commands;
 
 import com.aembot.frc2026.constants.RobotRuntimeConstants;
 import com.aembot.frc2026.state.RobotStateYearly;
+import com.aembot.frc2026.subsystems.elevator.ElevatorSubsystem;
 import com.aembot.lib.subsystems.drive.DriveSubsystem;
 import com.aembot.lib.subsystems.drive.commands.JoystickDriveCommand;
 import edu.wpi.first.math.geometry.Pose2d;
@@ -13,11 +14,33 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 public final class CommandFactory {
+  /**
+   * Stores the positions of each mechanism for each position of the arm. I thought this might be
+   * slightly nicer than storing individual constants It also might be cursed... i don't really have
+   * the spoons to decide that rn
+   */
+  private enum ArmPosition {
+    // FIXME measure
+    STOW(0, 0),
+    INTAKE(0, 0),
+    PLACE_LOW(0, 0),
+    PLACE_HIGH(0, 0);
+
+    public final double elevatorHeightM;
+    public final double elbowPitchDeg;
+
+    private ArmPosition(double elevatorHeightM, double elbowPitchDeg) {
+      this.elevatorHeightM = elevatorHeightM;
+      this.elbowPitchDeg = elbowPitchDeg;
+    }
+  }
 
   private final DriveSubsystem driveSubsystem;
+  private final ElevatorSubsystem elevatorSubsystem;
 
-  public CommandFactory(DriveSubsystem driveSubsystem) {
+  public CommandFactory(DriveSubsystem driveSubsystem, ElevatorSubsystem elevatorSubsystem) {
     this.driveSubsystem = driveSubsystem;
+    this.elevatorSubsystem = elevatorSubsystem;
   }
 
   public void logCommands() {}
@@ -38,4 +61,12 @@ public final class CommandFactory {
           driveSubsystem.resetPose(new Pose2d(robotTranslation, robotRotation));
         });
   }
+
+  /**
+   * Shrimple command to move the arm to the given target pose, pulling the elbow into stow first.
+   *
+   * @param targetPose
+   * @return
+   */
+  public Command armToPose(ArmPosition targetPose) {}
 }

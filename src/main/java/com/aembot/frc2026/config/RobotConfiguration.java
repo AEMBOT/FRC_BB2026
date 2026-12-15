@@ -1,6 +1,7 @@
 package com.aembot.frc2026.config;
 
 import com.aembot.frc2026.config.robots.ProductionConfig;
+import com.aembot.frc2026.config.subsystems.elevator.ElevatorConfiguration;
 import com.aembot.frc2026.config.subsystems.intake.ConeIntakeConfiguration;
 import com.aembot.lib.config.subsystems.drive.DrivetrainConfiguration;
 import com.aembot.lib.config.subsystems.drive.SwerveModuleConfiguration;
@@ -85,6 +86,15 @@ public abstract class RobotConfiguration {
    * @return {@link ConeIntakeConfiguration} of this robot
    */
   public abstract ConeIntakeConfiguration getConeIntakeConfiguration();
+
+  // Though it doesn't matter here, I don't really like having to specify motor type in the generic
+  // RobotConfiguration class..
+  /**
+   * Get the config for the elevator subsystem of this robot.
+   *
+   * @return {@link ElevatorConfiguration} of this robot
+   */
+  public abstract ElevatorConfiguration<TalonFXConfiguration> getElevatorConfiguration();
 
   /**
    * retrieve the correct robot constants based on the given robot identification
