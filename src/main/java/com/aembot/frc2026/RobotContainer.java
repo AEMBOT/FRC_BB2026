@@ -21,6 +21,7 @@ import com.aembot.lib.subsystems.drive.DriveSubsystem;
 import com.aembot.lib.subsystems.intake.generic.run.IntakeRollerSubsystem;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -89,6 +90,17 @@ public class RobotContainer extends RobotContainerBase {
     /* ---- SECONDARY CONTROLLER BINDINGS ---- */
 
     secondaryController.leftBumper().onTrue(visionSubsystem.createKillVisionCommand());
+
+    elbowSubsystem.setDefaultCommand(elbowSubsystem.smartPositionSetpointCommand(() -> 0));
+    driverController.y().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> 10));
+    driverController.a().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> -10));
+
+    driverController
+        .povUp()
+        .whileTrue(elbowSubsystem.velocitySetpointCommand(() -> Units.rotationsToDegrees(0.01)));
+    driverController
+        .povDown()
+        .whileTrue(elbowSubsystem.velocitySetpointCommand(() -> Units.rotationsToDegrees(-0.01)));
 
     // rest is unused
 
