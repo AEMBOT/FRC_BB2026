@@ -16,6 +16,7 @@ public class ElevatorSubsystem
 
   /**
    * Dual-moter elevator subsystem for bunnybots 2026
+   *
    * @param config
    * @param motorIOContainer
    * @param state State object to be populated. Should be from RobotStateYearly.
@@ -39,7 +40,9 @@ public class ElevatorSubsystem
 
   private void updateState() {
     kState.elevatorHeightMeters.set(this.getCurrentPosition());
-    kState.atTarget.set(Math.abs(this.getPositionSetpointUnits() - this.getCurrentPosition()) <= kConfig.kTargetTolerance);
+    kState.atTarget.set(
+        Math.abs(this.getPositionSetpointUnits() - this.getCurrentPosition())
+            <= kConfig.kTargetTolerance);
   }
 
   @Override

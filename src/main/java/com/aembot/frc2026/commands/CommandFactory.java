@@ -41,7 +41,10 @@ public final class CommandFactory {
   private final ElevatorSubsystem elevatorSubsystem;
   private final ElbowSubsystem elbowSubsystem;
 
-  public CommandFactory(DriveSubsystem driveSubsystem, ElevatorSubsystem elevatorSubsystem, ElbowSubsystem elbowSubsystem) {
+  public CommandFactory(
+      DriveSubsystem driveSubsystem,
+      ElevatorSubsystem elevatorSubsystem,
+      ElbowSubsystem elbowSubsystem) {
     this.driveSubsystem = driveSubsystem;
     this.elevatorSubsystem = elevatorSubsystem;
     this.elbowSubsystem = elbowSubsystem;
@@ -66,11 +69,10 @@ public final class CommandFactory {
         });
   }
 
-  /**
-   * Gets whether or not all the arm joints have reached their setpoints.
-   */
+  /** Gets whether or not all the arm joints have reached their setpoints. */
   private boolean getArmAtTargets() {
-    return RobotStateYearly.get().getElevatorState().atTarget.get() && RobotStateYearly.get().getElbowState().atTarget.get();
+    return RobotStateYearly.get().getElevatorState().atTarget.get()
+        && RobotStateYearly.get().getElbowState().atTarget.get();
   }
 
   /**
@@ -81,8 +83,7 @@ public final class CommandFactory {
    */
   public Command armToPose(ArmPosition targetPose) {
     return new ParallelCommandGroup(
-      elevatorSubsystem.smartPositionSetpointCommand(() -> targetPose.elevatorHeightM),
-      elbowSubsystem.smartPositionSetpointCommand(() -> targetPose.elbowPitchDeg)
-    );
+        elevatorSubsystem.smartPositionSetpointCommand(() -> targetPose.elevatorHeightM),
+        elbowSubsystem.smartPositionSetpointCommand(() -> targetPose.elbowPitchDeg));
   }
 }

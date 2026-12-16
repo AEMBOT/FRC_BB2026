@@ -1,6 +1,5 @@
 package com.aembot.frc2026.subsystems;
 
-import com.aembot.frc2026.Robot;
 import com.aembot.frc2026.config.subsystems.elbow.ElbowConfiguration;
 import com.aembot.frc2026.config.subsystems.elevator.ElevatorConfiguration;
 import com.aembot.frc2026.constants.RobotRuntimeConstants;
@@ -13,7 +12,6 @@ import com.aembot.frc2026.subsystems.elbow.io.ElbowIOReal;
 import com.aembot.frc2026.subsystems.elbow.io.ElbowIOReplay;
 import com.aembot.frc2026.subsystems.elbow.io.ElbowIOSim;
 import com.aembot.frc2026.subsystems.elevator.ElevatorSubsystem;
-import com.aembot.lib.config.motors.SimulatedMotorConfiguration;
 import com.aembot.lib.config.motors.MotorFollowersConfiguration.FollowerConfiguration;
 import com.aembot.lib.config.subsystems.vision.CameraConfiguration;
 import com.aembot.lib.config.subsystems.vision.SimulatedCameraConfiguration;

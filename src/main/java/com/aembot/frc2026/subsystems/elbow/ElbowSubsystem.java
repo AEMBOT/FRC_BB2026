@@ -9,27 +9,30 @@ import com.aembot.lib.core.motors.interfaces.MotorIO;
 import com.aembot.lib.subsystems.base.MotorSubsystem;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 
-public class ElbowSubsystem extends MotorSubsystem<MotorInputs, MotorIO, MotorConfiguration<TalonFXConfiguration>> {
-    private final ElbowIO kIO;
-    private final ElbowConfiguration kConfig;
-    private final ElbowState kState;
+public class ElbowSubsystem
+    extends MotorSubsystem<MotorInputs, MotorIO, MotorConfiguration<TalonFXConfiguration>> {
+  private final ElbowIO kIO;
+  private final ElbowConfiguration kConfig;
+  private final ElbowState kState;
 
-    public ElbowSubsystem(ElbowConfiguration config, ElbowIO io, ElbowState state) {
-        super(new MotorInputs(), io.getMotor(), config.kMotorConfig);
+  public ElbowSubsystem(ElbowConfiguration config, ElbowIO io, ElbowState state) {
+    super(new MotorInputs(), io.getMotor(), config.kMotorConfig);
 
-        this.kIO = io;
-        this.kConfig = config;
-        this.kState = state;
-    }
+    this.kIO = io;
+    this.kConfig = config;
+    this.kState = state;
+  }
 
-    private void updateState() {
-        kState.elbowPitchDegrees.set(this.getCurrentPosition());
-        kState.atTarget.set(Math.abs(this.getPositionSetpointUnits() - this.getCurrentPosition()) <= kConfig.kToleranceUnits);
-    }
+  private void updateState() {
+    kState.elbowPitchDegrees.set(this.getCurrentPosition());
+    kState.atTarget.set(
+        Math.abs(this.getPositionSetpointUnits() - this.getCurrentPosition())
+            <= kConfig.kToleranceUnits);
+  }
 
-    @Override
-    public void periodic() {
-        super.periodic();
-        updateState();
-    }
+  @Override
+  public void periodic() {
+    super.periodic();
+    updateState();
+  }
 }

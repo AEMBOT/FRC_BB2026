@@ -1,14 +1,11 @@
 package com.aembot.frc2026.config.robots;
 
 import com.aembot.frc2026.config.subsystems.elbow.ElbowConfiguration;
-import com.aembot.frc2026.config.subsystems.elevator.ElevatorConfiguration;
 import com.aembot.lib.config.motors.MotorConfiguration;
-import com.aembot.lib.config.motors.MotorFollowersConfiguration;
 import com.aembot.lib.config.motors.SimulatedMotorConfiguration;
 import com.aembot.lib.config.wrappers.ConfigureSlot0Gains;
 import com.aembot.lib.core.can.CANDeviceID;
 import com.aembot.lib.core.can.CANDeviceID.CANDeviceType;
-import com.aembot.lib.core.motors.interfaces.MotorIO.FollowDirection;
 import com.aembot.lib.core.motors.interfaces.MotorIO.NeutralMode;
 import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
@@ -17,7 +14,6 @@ import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
 import edu.wpi.first.math.system.plant.DCMotor;
-import java.util.List;
 
 public class ProductionElbowConfig {
   private final String SUBSYSTEM_NAME = "ElbowSubsystem";
@@ -79,5 +75,9 @@ public class ProductionElbowConfig {
           .withStartingRotation(LOWER_STOP_DEG)
           .withSimMotorConstants(DCMotor.getKrakenX60(1));
 
-  public final ElbowConfiguration ELBOW_CONFIGURATION = new ElbowConfiguration().withMotorConfig(MOTOR_CONFIG).withSimMotorConfig(MOTOR_SIM_CONFIG).withToleranceUnits(TOLERANCE_DEGREES);
+  public final ElbowConfiguration ELBOW_CONFIGURATION =
+      new ElbowConfiguration()
+          .withMotorConfig(MOTOR_CONFIG)
+          .withSimMotorConfig(MOTOR_SIM_CONFIG)
+          .withToleranceUnits(TOLERANCE_DEGREES);
 }

@@ -13,7 +13,10 @@ import java.util.List;
 public class ElevatorConfiguration<C> extends MotorFollowersConfiguration<C> {
   public Double kStartPosM;
 
-  /** +/- tolerance in units for having reached the target. See {@link com.aembot.lib.state.subsystems.elevator.ElevatorState#atTarget}. */
+  /**
+   * +/- tolerance in units for having reached the target. See {@link
+   * com.aembot.lib.state.subsystems.elevator.ElevatorState#atTarget}.
+   */
   public Double kTargetTolerance;
 
   /**
