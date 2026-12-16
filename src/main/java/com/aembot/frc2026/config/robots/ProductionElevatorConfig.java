@@ -26,8 +26,8 @@ public class ProductionElevatorConfig {
 
   private final double SETPOINT_TOLERANCE_METERS = 0.1;
 
-  private final int LEADER_CAN_ID = -1;
-  private final int FOLLOWER_CAN_ID = -1;
+  private final int LEADER_CAN_ID = 50;
+  private final int FOLLOWER_CAN_ID = 52;
 
   // FIXME get real number
   private final double GEAR_RATIO = 1;

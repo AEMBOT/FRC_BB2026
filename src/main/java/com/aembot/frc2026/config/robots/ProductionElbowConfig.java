@@ -23,10 +23,10 @@ public class ProductionElbowConfig {
 
   private final double TOLERANCE_DEGREES = 5;
 
-  private final int MOTOR_CAN_ID = -1;
+  private final int MOTOR_CAN_ID = 56;
 
   // FIXME get real number
-  private final double GEAR_RATIO = 1;
+  private final double GEAR_RATIO = 1 / 51;
 
   // FIXME check
   private final InvertedValue INVERSION = InvertedValue.CounterClockwise_Positive;
