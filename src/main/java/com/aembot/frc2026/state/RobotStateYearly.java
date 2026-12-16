@@ -4,6 +4,8 @@ import com.aembot.frc2026.state.subsystems.elbow.ElbowState;
 import com.aembot.lib.core.logging.AEMLogger;
 import com.aembot.lib.state.RobotState;
 import com.aembot.lib.state.subsystems.elevator.ElevatorState;
+import com.aembot.lib.state.subsystems.intake.generic.run.IntakeRollerState;
+
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation3d;
 
@@ -13,6 +15,7 @@ public class RobotStateYearly extends RobotState {
 
   public final ElevatorState elevatorState = new ElevatorState();
   public final ElbowState elbowState = new ElbowState();
+  public IntakeRollerState intakeState = new IntakeRollerState();
 
   public static RobotStateYearly get() {
     return INSTANCE;
@@ -24,6 +27,14 @@ public class RobotStateYearly extends RobotState {
 
   public ElbowState getElbowState() {
     return elbowState;
+  }
+
+  public IntakeRollerState getIntakeState() {
+    return intakeState;
+  }
+
+  public void setIntakeState(IntakeRollerState state) {
+    this.intakeState = state;
   }
 
   @Override

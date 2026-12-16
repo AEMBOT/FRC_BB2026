@@ -8,6 +8,7 @@ import com.aembot.lib.config.robot.PhysicalConfiguration;
 import com.aembot.lib.config.subsystems.drive.DrivetrainConfiguration;
 import com.aembot.lib.config.subsystems.drive.SwerveModuleConfiguration;
 import com.aembot.lib.config.subsystems.drive.simulation.DrivetrainSimConfiguration;
+import com.aembot.lib.config.subsystems.intake.generic.run.TalonFXIntakeRollerConfiguration;
 import com.aembot.lib.config.subsystems.vision.CameraConfiguration;
 import com.aembot.lib.config.subsystems.vision.SimulatedCameraConfiguration;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
@@ -39,6 +40,8 @@ public class ProductionConfig extends RobotConfiguration {
   private static final ProductionElevatorConfig ELEVATOR_CONFIG = new ProductionElevatorConfig();
 
   private static final ProductionElbowConfig ELBOW_CONFIG = new ProductionElbowConfig();
+
+  private static final ProductionIntakeConfig ROLLER_CONFIG = new ProductionIntakeConfig();
 
   private static final ProductionCameraConfig CAMERA_CONFIG = new ProductionCameraConfig();
 
@@ -100,5 +103,10 @@ public class ProductionConfig extends RobotConfiguration {
   @Override
   public ElbowConfiguration getElbowConfiguration() {
     return ELBOW_CONFIG.ELBOW_CONFIGURATION;
+  }
+
+  @Override
+  public TalonFXIntakeRollerConfiguration getRollerConfiguration() {
+      return ROLLER_CONFIG.ROLLER_CONF;
   }
 }

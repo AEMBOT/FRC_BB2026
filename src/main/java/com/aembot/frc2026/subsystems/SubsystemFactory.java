@@ -13,6 +13,7 @@ import com.aembot.frc2026.subsystems.elbow.io.ElbowIOReplay;
 import com.aembot.frc2026.subsystems.elbow.io.ElbowIOSim;
 import com.aembot.frc2026.subsystems.elevator.ElevatorSubsystem;
 import com.aembot.lib.config.motors.MotorFollowersConfiguration.FollowerConfiguration;
+import com.aembot.lib.config.subsystems.intake.generic.run.TalonFXIntakeRollerConfiguration;
 import com.aembot.lib.config.subsystems.vision.CameraConfiguration;
 import com.aembot.lib.config.subsystems.vision.SimulatedCameraConfiguration;
 import com.aembot.lib.constants.fields.YearFieldConstantable;
@@ -33,6 +34,11 @@ import com.aembot.lib.subsystems.drive.DriveSubsystem;
 import com.aembot.lib.subsystems.drive.io.DrivetrainHardwareIO;
 import com.aembot.lib.subsystems.drive.io.DrivetrainIOReplay;
 import com.aembot.lib.subsystems.drive.io.DrivetrainSimIO;
+import com.aembot.lib.subsystems.intake.generic.run.IntakeRollerSubsystem;
+import com.aembot.lib.subsystems.intake.generic.run.io.IntakeRollerIO;
+import com.aembot.lib.subsystems.intake.generic.run.io.IntakeRollerReplayIO;
+import com.aembot.lib.subsystems.intake.generic.run.io.IntakeRollerSimIO;
+import com.aembot.lib.subsystems.intake.generic.run.io.TalonFXIntakeRollerHardwareIO;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -159,5 +165,25 @@ public class SubsystemFactory {
     }
 
     return new ElbowSubsystem(config, io, RobotStateYearly.get().getElbowState());
+  }
+
+  public static IntakeRollerSubsystem createRollerSubsystem() {
+    TalonFXIntakeRollerConfiguration config = RobotRuntimeConstants.ROBOT_CONFIG.getRollerConfiguration();
+
+    IntakeRollerIO io;
+    switch (RobotRuntimeConstants.MODE) {
+      case SIM:
+        io = new IntakeRollerSimIO(config);
+        break;
+      case REPLAY:
+        io = new IntakeRollerReplayIO();
+        break;
+      case REAL:
+      default:
+        io = new TalonFXIntakeRollerHardwareIO(config);
+        break;
+    }
+
+    return new IntakeRollerSubsystem(config, io, RobotStateYearly.get()::setIntakeState);
   }
 }

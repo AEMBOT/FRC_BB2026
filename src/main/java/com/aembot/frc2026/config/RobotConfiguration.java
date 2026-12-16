@@ -7,6 +7,7 @@ import com.aembot.frc2026.config.subsystems.intake.ConeIntakeConfiguration;
 import com.aembot.lib.config.subsystems.drive.DrivetrainConfiguration;
 import com.aembot.lib.config.subsystems.drive.SwerveModuleConfiguration;
 import com.aembot.lib.config.subsystems.drive.simulation.DrivetrainSimConfiguration;
+import com.aembot.lib.config.subsystems.intake.generic.run.TalonFXIntakeRollerConfiguration;
 import com.aembot.lib.config.subsystems.vision.CameraConfiguration;
 import com.aembot.lib.config.subsystems.vision.SimulatedCameraConfiguration;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
@@ -98,6 +99,8 @@ public abstract class RobotConfiguration {
   public abstract ElevatorConfiguration<TalonFXConfiguration> getElevatorConfiguration();
 
   public abstract ElbowConfiguration getElbowConfiguration();
+
+  public abstract TalonFXIntakeRollerConfiguration getRollerConfiguration();
 
   /**
    * retrieve the correct robot constants based on the given robot identification
