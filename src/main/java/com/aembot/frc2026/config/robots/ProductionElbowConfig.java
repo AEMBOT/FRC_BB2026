@@ -32,8 +32,8 @@ public class ProductionElbowConfig {
   // FIXME check
   private final InvertedValue INVERSION = InvertedValue.CounterClockwise_Positive;
 
-  private final double CRUISE_VELOCITY_RPM = 2; // cautious
-  private final double ACCELERATION_RPM = 1;
+  private final double CRUISE_VELOCITY_RPM = 45; // cautious
+  private final double ACCELERATION_RPM = 10;
 
   private final MotionMagicConfigs MOTION_MAGIC_CONFIG =
       new MotionMagicConfigs()
@@ -47,7 +47,7 @@ public class ProductionElbowConfig {
 
   // FIXME tune
   private final Slot0Configs MOTOR_GAINS =
-      new ConfigureSlot0Gains(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+      new ConfigureSlot0Gains(1, 0.1, 0.05, 0.0, 0.5, 0.38461538461, 0.0);
 
   private final MotorConfiguration<TalonFXConfiguration> MOTOR_CONFIG =
       new MotorConfiguration<TalonFXConfiguration>()
