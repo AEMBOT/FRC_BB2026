@@ -155,14 +155,20 @@ public class SubsystemFactory {
     ElbowIO io;
     switch (RobotRuntimeConstants.MODE) {
       case SIM:
-        io = new ElbowIOSim(new MotorIOTalonFXSim(config.kSimMotorConfig), new CANCoderSimIO(config.kMotorConfig.canCoderConfiguration));
+        io =
+            new ElbowIOSim(
+                new MotorIOTalonFXSim(config.kSimMotorConfig),
+                new CANCoderSimIO(config.kMotorConfig.canCoderConfiguration));
         break;
       case REPLAY:
         io = new ElbowIOReplay();
         break;
       case REAL:
       default:
-        io = new ElbowIOReal(new MotorIOTalonFX(config.kMotorConfig), new CANCoderIOHardware(config.kMotorConfig.canCoderConfiguration));
+        io =
+            new ElbowIOReal(
+                new MotorIOTalonFX(config.kMotorConfig),
+                new CANCoderIOHardware(config.kMotorConfig.canCoderConfiguration));
         break;
     }
 
