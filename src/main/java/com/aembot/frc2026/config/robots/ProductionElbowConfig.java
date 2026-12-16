@@ -26,10 +26,8 @@ public class ProductionElbowConfig {
 
   private final int MOTOR_CAN_ID = 56;
 
-  // FIXME get real number
   private final double GEAR_RATIO = 45 / 1;
 
-  // FIXME check
   private final InvertedValue INVERSION = InvertedValue.CounterClockwise_Positive;
 
   private final double CRUISE_VELOCITY_RPM = 45; // cautious

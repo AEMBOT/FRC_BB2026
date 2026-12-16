@@ -29,7 +29,6 @@ public class ProductionElevatorConfig {
   private final int LEADER_CAN_ID = 50;
   private final int FOLLOWER_CAN_ID = 52;
 
-  // FIXME get real number
   private final double GEAR_RATIO = (3.5 / 1);
 
   /**
