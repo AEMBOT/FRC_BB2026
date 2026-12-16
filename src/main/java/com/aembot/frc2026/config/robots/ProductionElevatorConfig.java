@@ -68,6 +68,7 @@ public class ProductionElevatorConfig {
               new TalonFXConfiguration()
                   .withMotionMagic(MOTION_MAGIC_CONFIG)
                   .withSlot0(MOTOR_GAINS)
+                  .withCurrentLimits(CURRENT_LIMITS)
                   .withMotorOutput(
                       new MotorOutputConfigs()
                           .withInverted(INVERSION)
@@ -90,6 +91,7 @@ public class ProductionElevatorConfig {
               new TalonFXConfiguration()
                   .withMotionMagic(MOTION_MAGIC_CONFIG)
                   .withSlot0(MOTOR_GAINS)
+                  .withCurrentLimits(CURRENT_LIMITS)
                   .withMotorOutput(
                       new MotorOutputConfigs()
                           .withInverted(INVERSION)

@@ -1,10 +1,13 @@
 package com.aembot.frc2026.subsystems.elbow.io;
 
+import com.aembot.lib.core.encoders.interfaces.CANCoderIO;
+import com.aembot.lib.core.encoders.io.CANCoderIOReplay;
 import com.aembot.lib.core.motors.interfaces.MotorIO;
 import com.aembot.lib.core.motors.io.MotorIOReplay;
 
 public class ElbowIOReplay implements ElbowIO {
   private final MotorIOReplay kMotor = new MotorIOReplay();
+  private final CANCoderIOReplay kEncoder = new CANCoderIOReplay();
 
   @Override
   public void updateLog(String standardPrefix, String inputPrefix) {}
@@ -12,5 +15,10 @@ public class ElbowIOReplay implements ElbowIO {
   @Override
   public MotorIO getMotor() {
     return kMotor;
+  }
+
+  @Override
+  public CANCoderIO getCANCoder() {
+    return this.kEncoder;
   }
 }

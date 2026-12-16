@@ -11,6 +11,7 @@ import com.aembot.lib.config.encoders.AEMCANCoderConfiguration;
  * @param <C> The type of the underlying configuration for the motor
  */
 public class MotorCANCoderConfiguration<C> extends MotorConfiguration<C> {
+
   public AEMCANCoderConfiguration canCoderConfiguration = new AEMCANCoderConfiguration();
 
   /**
@@ -22,7 +23,19 @@ public class MotorCANCoderConfiguration<C> extends MotorConfiguration<C> {
   public boolean isFusedCANCoder = false;
 
   /**
-   * Set the gear ratio between the motor and the encoder; ratio of encoder rotations per motor rotation.
+   * Set the CANCoderConfiguration
+   *
+   * @return This {@link MotorCANConfiguration} for chaining
+   */
+  public MotorCANCoderConfiguration<C> withCANCoderConfiguration(AEMCANCoderConfiguration config) {
+    this.canCoderConfiguration = config;
+    return this;
+  }
+
+  /**
+   * Set the gear ratio between the motor and the encoder; ratio of encoder rotations per motor
+   * rotation.
+   *
    * @return This {@link MotorCANConfiguration} for chaining
    */
   public MotorCANCoderConfiguration<C> withEncoderToMotorGearRatio(double ratio) {
@@ -31,8 +44,9 @@ public class MotorCANCoderConfiguration<C> extends MotorConfiguration<C> {
   }
 
   /**
-   * Sets whether this system uses a FusedCANCoder. <b>Also remember to configure this in the
-   * CTRE configs (this class won't do it for you)</b>
+   * Sets whether this system uses a FusedCANCoder. <b>Also remember to configure this in the CTRE
+   * configs (this class won't do it for you)</b>
+   *
    * @return This {@link MotorCANConfiguration} for chaining
    */
   public MotorCANCoderConfiguration<C> withIsFusedCANCoder(boolean isFusedCANCoder) {

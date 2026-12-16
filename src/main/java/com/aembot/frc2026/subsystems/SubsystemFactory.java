@@ -17,6 +17,8 @@ import com.aembot.lib.config.subsystems.intake.generic.run.TalonFXIntakeRollerCo
 import com.aembot.lib.config.subsystems.vision.CameraConfiguration;
 import com.aembot.lib.config.subsystems.vision.SimulatedCameraConfiguration;
 import com.aembot.lib.constants.fields.YearFieldConstantable;
+import com.aembot.lib.core.encoders.io.CANCoderIOHardware;
+import com.aembot.lib.core.encoders.io.CANCoderSimIO;
 import com.aembot.lib.core.motors.interfaces.MotorIO;
 import com.aembot.lib.core.motors.io.MotorIOReplay;
 import com.aembot.lib.core.motors.io.MotorIOTalonFX;
@@ -153,14 +155,14 @@ public class SubsystemFactory {
     ElbowIO io;
     switch (RobotRuntimeConstants.MODE) {
       case SIM:
-        io = new ElbowIOSim(new MotorIOTalonFXSim(config.kSimMotorConfig));
+        io = new ElbowIOSim(new MotorIOTalonFXSim(config.kSimMotorConfig), new CANCoderSimIO(config.kMotorConfig.canCoderConfiguration));
         break;
       case REPLAY:
         io = new ElbowIOReplay();
         break;
       case REAL:
       default:
-        io = new ElbowIOReal(new MotorIOTalonFX(config.kMotorConfig));
+        io = new ElbowIOReal(new MotorIOTalonFX(config.kMotorConfig), new CANCoderIOHardware(config.kMotorConfig.canCoderConfiguration));
         break;
     }
 
