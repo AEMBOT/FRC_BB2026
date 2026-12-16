@@ -14,11 +14,12 @@ import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
 import edu.wpi.first.math.system.plant.DCMotor;
+import edu.wpi.first.math.util.Units;
 
 public class ProductionElbowConfig {
   private final String SUBSYSTEM_NAME = "ElbowSubsystem";
 
-  private final double UPPER_STOP_DEG = 2;
+  private final double UPPER_STOP_DEG = 209.808594;
   private final double LOWER_STOP_DEG = 0;
 
   private final double TOLERANCE_DEGREES = 5;
@@ -26,7 +27,7 @@ public class ProductionElbowConfig {
   private final int MOTOR_CAN_ID = 56;
 
   // FIXME get real number
-  private final double GEAR_RATIO = 1 / 51;
+  private final double GEAR_RATIO = 45 / 1;
 
   // FIXME check
   private final InvertedValue INVERSION = InvertedValue.CounterClockwise_Positive;
@@ -65,7 +66,7 @@ public class ProductionElbowConfig {
                   SUBSYSTEM_NAME,
                   CANDeviceType.TALON_FX))
           .withName(SUBSYSTEM_NAME + "LeadMotor")
-          .withUnitToRotorRotationRatio(GEAR_RATIO)
+          .withUnitToRotorRotationRatio(Units.rotationsToDegrees(1 / GEAR_RATIO))
           .withMinPositionUnits(LOWER_STOP_DEG)
           .withMaxPositionUnits(UPPER_STOP_DEG);
 

@@ -30,7 +30,7 @@ public class ProductionElevatorConfig {
   private final int FOLLOWER_CAN_ID = 52;
 
   // FIXME get real number
-  private final double GEAR_RATIO = 7 / 1;
+  private final double GEAR_RATIO = (3.5 / 1);
 
   /**
    * The ratio of pulley rotations to elevator carriage movement in meters. <br>

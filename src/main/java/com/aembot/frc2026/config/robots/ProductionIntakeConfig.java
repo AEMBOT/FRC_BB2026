@@ -9,25 +9,24 @@ import com.ctre.phoenix6.configs.CurrentLimitsConfigs;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
-
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.util.Units;
 
 public final class ProductionIntakeConfig {
-    private final String SUBSYSTEM_NAME = "IntakeRoller";
+  private final String SUBSYSTEM_NAME = "IntakeRoller";
 
-    private final int CAN_ID = 54;
+  private final int CAN_ID = 54;
 
-    private final double ROLLER_GEAR_RATIO = 1.0;
+  private final double ROLLER_GEAR_RATIO = 1.0;
 
-    private final double INTAKE_VOLTAGE = 5;
+  private final double INTAKE_VOLTAGE = 5;
 
-    private final NeutralMode NEUTRAL_MODE = NeutralMode.BRAKE;
+  private final NeutralMode NEUTRAL_MODE = NeutralMode.BRAKE;
 
-    public final CurrentLimitsConfigs ROLLER_CURRENT_LIMITS =
+  public final CurrentLimitsConfigs ROLLER_CURRENT_LIMITS =
       new CurrentLimitsConfigs().withSupplyCurrentLimit(30);
 
-    public final MotorConfiguration<TalonFXConfiguration> ROLLER_LEAD_MOTOR_CONFIG =
+  public final MotorConfiguration<TalonFXConfiguration> ROLLER_LEAD_MOTOR_CONFIG =
       new MotorConfiguration<TalonFXConfiguration>()
           .withMotorConfig(
               new TalonFXConfiguration()
@@ -46,14 +45,15 @@ public final class ProductionIntakeConfig {
           .withUnitToRotorRotationRatio(Units.rotationsToDegrees(1 / ROLLER_GEAR_RATIO))
           .withMomentOfInertia(0.00025);
 
-    public final SimulatedMotorConfiguration<TalonFXConfiguration> ROLLER_LEAD_SIM_MOTOR_CONFIG =
+  public final SimulatedMotorConfiguration<TalonFXConfiguration> ROLLER_LEAD_SIM_MOTOR_CONFIG =
       new SimulatedMotorConfiguration<TalonFXConfiguration>()
           .withRealConfiguration(ROLLER_LEAD_MOTOR_CONFIG)
           .withStartingRotation(0)
           .withSimMotorConstants(DCMotor.getKrakenX60(1));
 
-    public TalonFXIntakeRollerConfiguration ROLLER_CONF = new TalonFXIntakeRollerConfiguration(SUBSYSTEM_NAME)
-        .withIntakeVoltage(INTAKE_VOLTAGE)
-        .withRealMotorConfiguration(ROLLER_LEAD_MOTOR_CONFIG)
-        .withSimMotorConfiguration(ROLLER_LEAD_SIM_MOTOR_CONFIG);
+  public TalonFXIntakeRollerConfiguration ROLLER_CONF =
+      new TalonFXIntakeRollerConfiguration(SUBSYSTEM_NAME)
+          .withIntakeVoltage(INTAKE_VOLTAGE)
+          .withRealMotorConfiguration(ROLLER_LEAD_MOTOR_CONFIG)
+          .withSimMotorConfiguration(ROLLER_LEAD_SIM_MOTOR_CONFIG);
 }

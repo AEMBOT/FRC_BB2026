@@ -107,6 +107,6 @@ public class ProductionConfig extends RobotConfiguration {
 
   @Override
   public TalonFXIntakeRollerConfiguration getRollerConfiguration() {
-      return ROLLER_CONFIG.ROLLER_CONF;
+    return ROLLER_CONFIG.ROLLER_CONF;
   }
 }

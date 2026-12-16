@@ -19,7 +19,6 @@ import com.aembot.lib.core.RobotContainerBase;
 import com.aembot.lib.subsystems.aprilvision.AprilVisionSubsystem;
 import com.aembot.lib.subsystems.drive.DriveSubsystem;
 import com.aembot.lib.subsystems.intake.generic.run.IntakeRollerSubsystem;
-
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
@@ -47,7 +46,8 @@ public class RobotContainer extends RobotContainerBase {
 
   private final ElbowSubsystem elbowSubsystem = SubsystemFactory.createElbowSubsystem();
 
-  private final IntakeRollerSubsystem intakeRollerSubsystem = SubsystemFactory.createRollerSubsystem();
+  private final IntakeRollerSubsystem intakeRollerSubsystem =
+      SubsystemFactory.createRollerSubsystem();
 
   private final CommandFactory commandFactory;
 

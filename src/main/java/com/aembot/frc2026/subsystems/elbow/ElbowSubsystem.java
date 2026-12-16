@@ -21,6 +21,8 @@ public class ElbowSubsystem
     this.kIO = io;
     this.kConfig = config;
     this.kState = state;
+
+    setEncoderPosition(0);
   }
 
   private void updateState() {

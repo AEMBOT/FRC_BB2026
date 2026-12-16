@@ -168,7 +168,8 @@ public class SubsystemFactory {
   }
 
   public static IntakeRollerSubsystem createRollerSubsystem() {
-    TalonFXIntakeRollerConfiguration config = RobotRuntimeConstants.ROBOT_CONFIG.getRollerConfiguration();
+    TalonFXIntakeRollerConfiguration config =
+        RobotRuntimeConstants.ROBOT_CONFIG.getRollerConfiguration();
 
     IntakeRollerIO io;
     switch (RobotRuntimeConstants.MODE) {
