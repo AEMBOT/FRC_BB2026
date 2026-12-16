@@ -13,6 +13,6 @@ public class ElbowState implements Loggable {
   @Override
   public void updateLog(String standardPrefix, String inputPrefix) {
     AEMLogger.recordOutput(standardPrefix + "/atTarget", atTarget.get());
-    AEMLogger.recordOutput(standardPrefix + "/pitchDegrees", elbowPitchDegrees);
+    AEMLogger.recordOutput(standardPrefix + "/pitchDegrees", elbowPitchDegrees.get());
   }
 }
