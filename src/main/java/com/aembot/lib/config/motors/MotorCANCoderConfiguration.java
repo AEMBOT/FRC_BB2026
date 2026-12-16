@@ -26,7 +26,7 @@ public class MotorCANCoderConfiguration<C> extends MotorConfiguration<C> {
    * unitToCANCoderRotationRatio}, or {@code unitToRotationRatio} if not set
    */
   public double getEncoderRotationsToUnits(double rotorRotations) {
-    return getRotorRotationsToUnits(rotorRotations / encoderToMotorGearRatio);
+    return getRotorRotationsToUnits(rotorRotations * encoderToMotorGearRatio);
   }
 
   /**
@@ -34,7 +34,6 @@ public class MotorCANCoderConfiguration<C> extends MotorConfiguration<C> {
    * {@code unitToCANCoderRotationRatio}, or {@code unitToRotationRatio} if not set
    */
   public double getUnitsToEncoderRotations(double units) {
-    // NOTE: May be wrong and absolutely explode
     return getUnitsToRotorRotations(units / encoderToMotorGearRatio);
   }
 }
