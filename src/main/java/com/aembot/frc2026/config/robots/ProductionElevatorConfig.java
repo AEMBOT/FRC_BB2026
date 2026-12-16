@@ -24,6 +24,8 @@ public class ProductionElevatorConfig {
   private final double MAX_HEIGHT_METERS = 2;
   private final double MIN_HEIGHT_METERS = 0;
 
+  private final double SETPOINT_TOLERANCE_METERS = 0.1;
+
   private final int LEADER_CAN_ID = -1;
   private final int FOLLOWER_CAN_ID = -1;
 
@@ -123,6 +125,7 @@ public class ProductionElevatorConfig {
       (ElevatorConfiguration<TalonFXConfiguration>)
           new ElevatorConfiguration<TalonFXConfiguration>()
               .withStartPos(MIN_HEIGHT_METERS)
+              .withTolerance(SETPOINT_TOLERANCE_METERS)
               .withLeaderConfig(LEAD_MOTOR_CONFIG)
               .withLeaderSimConfig(LEAD_SIM_CONFIG)
               .withFollowerConfigs(

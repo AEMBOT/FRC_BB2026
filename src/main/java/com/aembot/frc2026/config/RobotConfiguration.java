@@ -1,6 +1,7 @@
 package com.aembot.frc2026.config;
 
 import com.aembot.frc2026.config.robots.ProductionConfig;
+import com.aembot.frc2026.config.subsystems.elbow.ElbowConfiguration;
 import com.aembot.frc2026.config.subsystems.elevator.ElevatorConfiguration;
 import com.aembot.frc2026.config.subsystems.intake.ConeIntakeConfiguration;
 import com.aembot.lib.config.subsystems.drive.DrivetrainConfiguration;
@@ -95,6 +96,8 @@ public abstract class RobotConfiguration {
    * @return {@link ElevatorConfiguration} of this robot
    */
   public abstract ElevatorConfiguration<TalonFXConfiguration> getElevatorConfiguration();
+
+  public abstract ElbowConfiguration getElbowConfiguration();
 
   /**
    * retrieve the correct robot constants based on the given robot identification

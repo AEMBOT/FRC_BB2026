@@ -1,11 +1,19 @@
 package com.aembot.frc2026.subsystems;
 
+import com.aembot.frc2026.Robot;
+import com.aembot.frc2026.config.subsystems.elbow.ElbowConfiguration;
 import com.aembot.frc2026.config.subsystems.elevator.ElevatorConfiguration;
 import com.aembot.frc2026.constants.RobotRuntimeConstants;
 import com.aembot.frc2026.constants.field.FieldBB2026;
 import com.aembot.frc2026.state.RobotStateYearly;
 import com.aembot.frc2026.state.SimulatedRobotStateYearly;
+import com.aembot.frc2026.subsystems.elbow.ElbowSubsystem;
+import com.aembot.frc2026.subsystems.elbow.io.ElbowIO;
+import com.aembot.frc2026.subsystems.elbow.io.ElbowIOReal;
+import com.aembot.frc2026.subsystems.elbow.io.ElbowIOReplay;
+import com.aembot.frc2026.subsystems.elbow.io.ElbowIOSim;
 import com.aembot.frc2026.subsystems.elevator.ElevatorSubsystem;
+import com.aembot.lib.config.motors.SimulatedMotorConfiguration;
 import com.aembot.lib.config.motors.MotorFollowersConfiguration.FollowerConfiguration;
 import com.aembot.lib.config.subsystems.vision.CameraConfiguration;
 import com.aembot.lib.config.subsystems.vision.SimulatedCameraConfiguration;
@@ -133,5 +141,25 @@ public class SubsystemFactory {
     }
 
     return new ElevatorSubsystem(config, compoundIO, RobotStateYearly.get().getElevatorState());
+  }
+
+  public static ElbowSubsystem createElbowSubsystem() {
+    ElbowConfiguration config = RobotRuntimeConstants.ROBOT_CONFIG.getElbowConfiguration();
+
+    ElbowIO io;
+    switch (RobotRuntimeConstants.MODE) {
+      case SIM:
+        io = new ElbowIOSim(new MotorIOTalonFXSim(config.kSimMotorConfig));
+        break;
+      case REPLAY:
+        io = new ElbowIOReplay();
+        break;
+      case REAL:
+      default:
+        io = new ElbowIOReal(new MotorIOTalonFX(config.kMotorConfig));
+        break;
+    }
+
+    return new ElbowSubsystem(config, io, RobotStateYearly.get().getElbowState());
   }
 }
