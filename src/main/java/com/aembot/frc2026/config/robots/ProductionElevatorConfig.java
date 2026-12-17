@@ -22,7 +22,7 @@ import java.util.List;
 public class ProductionElevatorConfig {
   private final String SUBSYSTEM_NAME = "ElevatorSubsystem";
 
-  private final double MAX_HEIGHT_METERS = 2;
+  private final double MAX_HEIGHT_METERS = 1.233359;
   private final double MIN_HEIGHT_METERS = 0;
 
   private final double SETPOINT_TOLERANCE_METERS = 0.1;
@@ -30,18 +30,20 @@ public class ProductionElevatorConfig {
   private final int LEADER_CAN_ID = 50;
   private final int FOLLOWER_CAN_ID = 52;
 
-  private final double GEAR_RATIO = (3.5 / 1);
+  private final double ROTOR_TO_METERS_RATIO = 4.866699 / 0.1524;
+
+  //   private final double GEAR_RATIO = (3.5 / 1);
 
   /**
    * The ratio of pulley rotations to elevator carriage movement in meters. <br>
    * From Will: <code>
-   * (num teeth on pulley (30) * belt pitch (0.005)) * cascade multiplier (2, one moving stage + carriage)
+   * (num teeth on pulley (42) * belt pitch (0.005)) * cascade multiplier (2, one moving stage + carriage)
    * </code>
    */
-  private final double MECH_ROTATIONS_TO_METERS_RATIO = (30 * 0.005 * 2);
+  //   private final double MECH_ROTATIONS_TO_METERS_RATIO = (42 * 0.005 * 2);
 
   /** The ratio of motor rotations to elevator carriage movement in meters. */
-  private final double ROTATIONS_TO_METERS_RATIO = MECH_ROTATIONS_TO_METERS_RATIO / GEAR_RATIO;
+  //   private final double ROTATIONS_TO_METERS_RATIO = MECH_ROTATIONS_TO_METERS_RATIO / GEAR_RATIO;
 
   // FIXME check
   private final InvertedValue INVERSION = InvertedValue.CounterClockwise_Positive;
@@ -51,8 +53,8 @@ public class ProductionElevatorConfig {
 
   private final MotionMagicConfigs MOTION_MAGIC_CONFIG =
       new MotionMagicConfigs()
-          .withMotionMagicCruiseVelocity(CRUISE_VELOCITY_METERS_PER_SEC / ROTATIONS_TO_METERS_RATIO)
-          .withMotionMagicAcceleration(ACCELERATION_METERS_PER_SEC / ROTATIONS_TO_METERS_RATIO);
+          .withMotionMagicCruiseVelocity(CRUISE_VELOCITY_METERS_PER_SEC / ROTOR_TO_METERS_RATIO)
+          .withMotionMagicAcceleration(ACCELERATION_METERS_PER_SEC / ROTOR_TO_METERS_RATIO);
 
   private final CurrentLimitsConfigs CURRENT_LIMITS =
       new CurrentLimitsConfigs().withSupplyCurrentLimit(5);
@@ -82,8 +84,8 @@ public class ProductionElevatorConfig {
                   SUBSYSTEM_NAME,
                   CANDeviceType.TALON_FX))
           .withName(SUBSYSTEM_NAME + "LeadMotor")
-          .withUnitToRotorRotationRatio(ROTATIONS_TO_METERS_RATIO)
-          .withUnitToMechanismRotationRatio(MECH_ROTATIONS_TO_METERS_RATIO)
+          .withUnitToRotorRotationRatio(1 / ROTOR_TO_METERS_RATIO)
+          //   .withUnitToMechanismRotationRatio(MECH_ROTATIONS_TO_METERS_RATIO)
           .withMinPositionUnits(MIN_HEIGHT_METERS)
           .withMaxPositionUnits(MAX_HEIGHT_METERS);
 
@@ -105,8 +107,8 @@ public class ProductionElevatorConfig {
                   SUBSYSTEM_NAME,
                   CANDeviceType.TALON_FX))
           .withName(SUBSYSTEM_NAME + "FollowerMotor")
-          .withUnitToRotorRotationRatio(ROTATIONS_TO_METERS_RATIO)
-          .withUnitToMechanismRotationRatio(MECH_ROTATIONS_TO_METERS_RATIO)
+          .withUnitToRotorRotationRatio(1 / ROTOR_TO_METERS_RATIO)
+          //   .withUnitToMechanismRotationRatio(MECH_ROTATIONS_TO_METERS_RATIO)
           .withMinPositionUnits(MIN_HEIGHT_METERS)
           .withMaxPositionUnits(MAX_HEIGHT_METERS);
 
