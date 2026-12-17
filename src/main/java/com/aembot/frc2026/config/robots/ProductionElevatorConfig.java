@@ -14,6 +14,7 @@ import com.ctre.phoenix6.configs.MotionMagicConfigs;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import edu.wpi.first.math.system.plant.DCMotor;
 import java.util.List;
@@ -60,7 +61,8 @@ public class ProductionElevatorConfig {
 
   // FIXME tune
   private final Slot0Configs MOTOR_GAINS =
-      new ConfigureSlot0Gains(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+      new ConfigureSlot0Gains(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+          .withGravityType(GravityTypeValue.Elevator_Static);
 
   private final MotorConfiguration<TalonFXConfiguration> LEAD_MOTOR_CONFIG =
       new MotorConfiguration<TalonFXConfiguration>()
