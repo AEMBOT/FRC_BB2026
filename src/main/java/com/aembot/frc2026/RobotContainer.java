@@ -59,7 +59,9 @@ public class RobotContainer extends RobotContainerBase {
   public RobotContainer(LoggedRobot robot) {
     super(robot);
 
-    this.commandFactory = new CommandFactory(driveSubsystem, elevatorSubsystem, elbowSubsystem);
+    this.commandFactory =
+        new CommandFactory(
+            driveSubsystem, elevatorSubsystem, elbowSubsystem, intakeRollerSubsystem);
 
     if (RobotRuntimeConstants.MODE == RuntimeMode.SIM) {
       SimulatedRobotStateYearly.get()
@@ -82,17 +84,39 @@ public class RobotContainer extends RobotContainerBase {
     driveSubsystem.setDefaultCommand(
         commandFactory.createDriveJoystickCmd(driverController, driverController.leftBumper()));
 
+    intakeRollerSubsystem.setDefaultCommand(intakeRollerSubsystem.holdRollerCommand());
+
     /* ---- PRIMARY DRIVER COMMANDS ---- */
 
     driverController.start().onTrue(commandFactory.resetOdometryHeading());
+
+    driverController.leftTrigger().whileTrue(commandFactory.place());
+
+    // right trigger + left trigger: spit
+    driverController
+        .rightTrigger()
+        .and(driverController.leftTrigger())
+        .whileTrue(intakeRollerSubsystem.reverseRollerCommand());
+    // right trigger on its own: intake
+    driverController
+        .rightTrigger()
+        .and(driverController.leftTrigger().negate())
+        .whileTrue(commandFactory.intake());
 
     /* ---- SECONDARY CONTROLLER BINDINGS ---- */
 
     secondaryController.leftBumper().onTrue(visionSubsystem.createKillVisionCommand());
 
-    elbowSubsystem.setDefaultCommand(elbowSubsystem.smartPositionSetpointCommand(() -> 0));
-    driverController.y().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> 10));
-    driverController.a().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> -10));
+    secondaryController.povUp().onTrue(commandFactory.setPlaceHigh());
+    secondaryController.povDown().onTrue(commandFactory.setPlaceLow());
+
+    secondaryController.rightStick().whileTrue(commandFactory.offsetElevatorUp());
+    secondaryController.leftStick().whileTrue(commandFactory.offsetElevatorDown());
+
+    // elbowSubsystem.setDefaultCommand(elbowSubsystem.smartPositionSetpointCommand(() -> 0));
+    // driverController.y().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> 10));
+    // driverController.a().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> -10));
+
 
     // rest is unused
 

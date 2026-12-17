@@ -57,6 +57,18 @@ public class IntakeRollerSubsystem
     return voltageCommand(() -> 0);
   }
 
+  public Command reverseRollerCommand() {
+    config.checkOptional(config.kReverseVoltage, "kReverseVoltage", "reverseRollerCommand");
+
+    return voltageCommand(() -> config.kReverseVoltage);
+  }
+
+  public Command holdRollerCommand() {
+    config.checkOptional(config.kHoldVoltage, "kReverseVoltage", "holdRollerCommand");
+
+    return voltageCommand(() -> config.kHoldVoltage);
+  }
+
   private void updateState() {
 
     state.angularVelocityUnitsPerMin.set(getCurrentVelocity());

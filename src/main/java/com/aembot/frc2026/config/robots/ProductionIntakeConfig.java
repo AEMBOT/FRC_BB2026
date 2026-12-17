@@ -20,6 +20,8 @@ public final class ProductionIntakeConfig {
   private final double ROLLER_GEAR_RATIO = 1.0;
 
   private final double INTAKE_VOLTAGE = 5;
+  private final double SPIT_VOLTAGE = -5;
+  private final double HOLD_VOLTAGE = 1;
 
   private final NeutralMode NEUTRAL_MODE = NeutralMode.BRAKE;
 
@@ -54,6 +56,8 @@ public final class ProductionIntakeConfig {
   public TalonFXIntakeRollerConfiguration ROLLER_CONF =
       new TalonFXIntakeRollerConfiguration(SUBSYSTEM_NAME)
           .withIntakeVoltage(INTAKE_VOLTAGE)
+          .withHoldVoltage(HOLD_VOLTAGE)
+          .withReverseVoltage(SPIT_VOLTAGE)
           .withRealMotorConfiguration(ROLLER_LEAD_MOTOR_CONFIG)
           .withSimMotorConfiguration(ROLLER_LEAD_SIM_MOTOR_CONFIG);
 }
