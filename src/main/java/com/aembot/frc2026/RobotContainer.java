@@ -110,8 +110,8 @@ public class RobotContainer extends RobotContainerBase {
     secondaryController.povUp().onTrue(commandFactory.setPlaceHigh());
     secondaryController.povDown().onTrue(commandFactory.setPlaceLow());
 
-    secondaryController.rightStick().whileTrue(commandFactory.offsetElevatorUp());
-    secondaryController.leftStick().whileTrue(commandFactory.offsetElevatorDown());
+    secondaryController.y().whileTrue(commandFactory.offsetElevatorUp());
+    secondaryController.a().whileTrue(commandFactory.offsetElevatorDown());
 
     // elbowSubsystem.setDefaultCommand(elbowSubsystem.smartPositionSetpointCommand(() -> 0));
     // driverController.y().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> 10));
