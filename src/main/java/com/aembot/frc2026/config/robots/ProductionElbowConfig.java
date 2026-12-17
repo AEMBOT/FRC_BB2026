@@ -26,18 +26,13 @@ import edu.wpi.first.math.util.Units;
 public class ProductionElbowConfig {
   private final String SUBSYSTEM_NAME = "ElbowSubsystem";
 
-  /** Encoder offset such that the horizontal angle is about 0 rotations */
-  private final double ENCODER_OFFSET = 0; // FIXME measure
-
   // FIXME check
   private final SensorDirectionValue ENCODER_DIRECTION =
       SensorDirectionValue.CounterClockwise_Positive;
 
   // FIXME we gotta retune this for whatever new encoder offset we get
-  private final double UPPER_STOP_DEG = 209.808594;
-  private final double LOWER_STOP_DEG = 0;
-
-  private final double START_CONF = 0; // FIXME measure after encoder offset
+  private final double UPPER_STOP_DEG = 54.84375;
+  private final double LOWER_STOP_DEG = -152.929688;
 
   private final double TOLERANCE_DEGREES = 5;
 
@@ -49,6 +44,10 @@ public class ProductionElbowConfig {
 
   private final double ENCODER_TO_MECHANISM_RATIO = 1 / 1;
   private final double MOTOR_TO_ENCODER_RATIO = 45 / 1;
+
+  /** Encoder offset such that the horizontal angle is about 0 rotations */
+  private final double ENCODER_OFFSET =
+      Units.degreesToRotations(-118.476563) / ENCODER_TO_MECHANISM_RATIO; // FIXME measure
 
   private final InvertedValue INVERSION = InvertedValue.CounterClockwise_Positive;
 
@@ -76,7 +75,7 @@ public class ProductionElbowConfig {
 
   // FIXME tune
   private final Slot0Configs MOTOR_GAINS =
-      new ConfigureSlot0Gains(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+      new ConfigureSlot0Gains(70.0, 0.0, 0.2, -0.2, 0.0, 0.0, 0.0)
           .withGravityType(GravityTypeValue.Arm_Cosine);
 
   private final AEMCANCoderConfiguration CANCODER_CONFIG =
@@ -100,6 +99,8 @@ public class ProductionElbowConfig {
       // (ie. validate<T extends MotorConfiguration>(Class<T> subType)?
       (MotorCANCoderConfiguration<TalonFXConfiguration>)
           new MotorCANCoderConfiguration<TalonFXConfiguration>()
+              .withEncoderToMotorGearRatio(1 / MOTOR_TO_ENCODER_RATIO)
+              .withIsFusedCANCoder(true)
               .withCANCoderConfiguration(CANCODER_CONFIG)
               .withMotorConfig(
                   new TalonFXConfiguration()
@@ -133,6 +134,5 @@ public class ProductionElbowConfig {
       new ElbowConfiguration()
           .withMotorConfig(MOTOR_CONFIG)
           .withSimMotorConfig(MOTOR_SIM_CONFIG)
-          .withStartingPosition(START_CONF)
           .withToleranceUnits(TOLERANCE_DEGREES);
 }
