@@ -117,7 +117,6 @@ public class RobotContainer extends RobotContainerBase {
     // driverController.y().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> 10));
     // driverController.a().whileTrue(elbowSubsystem.smartPositionSetpointCommand(() -> -10));
 
-
     // rest is unused
 
     /* ---- ADDITIONAL TRIGGER BINDINGS ---- */
