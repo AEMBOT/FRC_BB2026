@@ -52,9 +52,7 @@ public class ProductionElevatorConfig {
   private final double ACCELERATION_METERS_PER_SEC = 0.05;
 
   private final MotionMagicConfigs MOTION_MAGIC_CONFIG =
-      new MotionMagicConfigs()
-          .withMotionMagicCruiseVelocity(CRUISE_VELOCITY_METERS_PER_SEC / ROTOR_TO_METERS_RATIO)
-          .withMotionMagicAcceleration(ACCELERATION_METERS_PER_SEC / ROTOR_TO_METERS_RATIO);
+      new MotionMagicConfigs().withMotionMagicCruiseVelocity(400).withMotionMagicAcceleration(200);
 
   private final CurrentLimitsConfigs CURRENT_LIMITS =
       new CurrentLimitsConfigs().withSupplyCurrentLimit(5);
@@ -63,7 +61,7 @@ public class ProductionElevatorConfig {
 
   // FIXME tune
   private final Slot0Configs MOTOR_GAINS =
-      new ConfigureSlot0Gains(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+      new ConfigureSlot0Gains(75, 0.0, 0.0, 0.3875, 0.1125, 0.0, 0.0)
           .withGravityType(GravityTypeValue.Elevator_Static);
 
   private final MotorConfiguration<TalonFXConfiguration> LEAD_MOTOR_CONFIG =
