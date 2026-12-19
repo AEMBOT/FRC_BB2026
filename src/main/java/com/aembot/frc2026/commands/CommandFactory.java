@@ -84,7 +84,7 @@ public final class CommandFactory {
 
     SmartDashboard.putNumber("Elevator Offset (meters)", elevatorOffset);
     SmartDashboard.putNumber(
-        "Elevator Sensed Position (meters)", elevatorSubsystem.getCurrentPosition());
+        "Elevator Pos w/ offset (meters)", elevatorSubsystem.getCurrentPosition() + elevatorOffset);
   }
 
   public JoystickDriveCommand createDriveJoystickCmd(
