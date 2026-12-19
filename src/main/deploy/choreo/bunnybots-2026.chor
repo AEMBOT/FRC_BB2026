@@ -1,5 +1,5 @@
 {
- "name":"test-project",
+ "name":"bunnybots-2026",
  "version":2,
  "type":"Swerve",
  "variables":{
@@ -28,8 +28,8 @@
    }
   },
   "mass":{
-   "exp":"134.5 lbs",
-   "val":61.008173765
+   "exp":"150 lbs",
+   "val":68.0388555
   },
   "inertia":{
    "exp":"6 kg m ^ 2",

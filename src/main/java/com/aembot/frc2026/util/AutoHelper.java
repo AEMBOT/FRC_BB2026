@@ -54,6 +54,8 @@ public class AutoHelper {
    * <p>DOES NOT add auto chooser to dashboard
    */
   public static void setupAutoChooser(CommandFactory commandFactory) {
+    addAuto("BareMinimum");
+
     // TODO make clean
     AutoRoutine doNothingRoutine = autoFactory.newRoutine("DoNothing");
 
