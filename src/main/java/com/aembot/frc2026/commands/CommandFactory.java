@@ -1,9 +1,5 @@
 package com.aembot.frc2026.commands;
 
-import java.util.function.DoubleSupplier;
-
-import org.opencv.core.Mat;
-
 import com.aembot.frc2026.constants.RobotRuntimeConstants;
 import com.aembot.frc2026.state.RobotStateYearly;
 import com.aembot.frc2026.subsystems.elbow.ElbowSubsystem;
@@ -24,6 +20,9 @@ import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+
+import java.util.ArrayList;
+import java.util.function.DoubleSupplier;
 
 public final class CommandFactory {
   /**
@@ -58,6 +57,7 @@ public final class CommandFactory {
 
   private double elevatorOffset = 0.0;
   private double elevatorTempOffset = 0.0;
+  private ArrayList<Double> elevatorTempOffsetDebounceArray = new ArrayList<>(10);
 
   private LogEntry<Double> elevatorOffsetLog =
       new LogEntry<>("CommandFactory/elevatorOffset", Double.class, () -> this.elevatorOffset);
@@ -179,8 +179,26 @@ public final class CommandFactory {
   }
 
   public Command tempOffsetElevator(DoubleSupplier offsetAxis) {
-    return new RunCommand(() -> {
-      if (Math.abs(offsetAxis.getAsDouble()) > ELEVATOR_TEMP_OFFSET_DEADZONE) elevatorTempOffset = offsetAxis.getAsDouble() * ELEVATOR_TEMP_OFFSET_MULTIPLIER;
-    });
+    return new RunCommand(
+        () -> {
+          double latestOffset;
+          if (Math.abs(offsetAxis.getAsDouble()) > ELEVATOR_TEMP_OFFSET_DEADZONE) {
+            latestOffset = offsetAxis.getAsDouble() * ELEVATOR_TEMP_OFFSET_MULTIPLIER;
+          } else {
+            latestOffset = 0;
+          }
+
+          elevatorTempOffsetDebounceArray.add(latestOffset);
+          if (elevatorTempOffsetDebounceArray.size() > 10) elevatorTempOffsetDebounceArray.remove(0);
+
+          double average = 0;
+          for (Double offset : elevatorTempOffsetDebounceArray) {
+            average += offset;
+          }
+
+          average /= elevatorTempOffsetDebounceArray.size();
+
+          elevatorTempOffset = average;
+        });
   }
 }
