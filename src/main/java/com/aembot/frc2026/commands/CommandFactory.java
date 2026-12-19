@@ -56,7 +56,7 @@ public final class CommandFactory {
 
   private double elevatorOffset = 0.0;
   private double elevatorTempOffset = 0.0;
-  private ArrayList<Double> elevatorTempOffsetDebounceArray = new ArrayList<>(10);
+  private ArrayList<Double> elevatorTempOffsetDebounceArray = new ArrayList<>();
 
   private LogEntry<Double> elevatorOffsetLog =
       new LogEntry<>("CommandFactory/elevatorOffset", Double.class, () -> this.elevatorOffset);
@@ -188,7 +188,7 @@ public final class CommandFactory {
           }
 
           elevatorTempOffsetDebounceArray.add(latestOffset);
-          if (elevatorTempOffsetDebounceArray.size() > 10)
+          if (elevatorTempOffsetDebounceArray.size() > 50)
             elevatorTempOffsetDebounceArray.remove(0);
 
           double average = 0;
