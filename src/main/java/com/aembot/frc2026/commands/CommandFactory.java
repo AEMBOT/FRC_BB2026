@@ -30,7 +30,7 @@ public final class CommandFactory {
   private enum ArmPosition {
     // FIXME measure
     STOW(0.1, -90.703125),
-    INTAKE(0.2 - 0.062, 16),
+    INTAKE(0.2 - 0.062 + 0.038, 16),
     PLACE(1.08 - 0.062, 15.820313);
 
     public final double elevatorHeightM;

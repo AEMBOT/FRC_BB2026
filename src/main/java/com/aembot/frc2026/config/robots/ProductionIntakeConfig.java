@@ -19,14 +19,14 @@ public final class ProductionIntakeConfig {
 
   private final double ROLLER_GEAR_RATIO = 1.0;
 
-  private final double INTAKE_VOLTAGE = 5;
+  private final double INTAKE_VOLTAGE = 2.5;
   private final double SPIT_VOLTAGE = -5;
-  private final double HOLD_VOLTAGE = 1;
+  private final double HOLD_VOLTAGE = 1.5;
 
   private final NeutralMode NEUTRAL_MODE = NeutralMode.BRAKE;
 
   public final CurrentLimitsConfigs ROLLER_CURRENT_LIMITS =
-      new CurrentLimitsConfigs().withSupplyCurrentLimit(30);
+      new CurrentLimitsConfigs().withSupplyCurrentLimit(60);
 
   public final MotorConfiguration<TalonFXConfiguration> ROLLER_LEAD_MOTOR_CONFIG =
       new MotorConfiguration<TalonFXConfiguration>()

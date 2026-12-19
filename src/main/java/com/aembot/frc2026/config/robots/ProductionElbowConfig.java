@@ -51,8 +51,8 @@ public class ProductionElbowConfig {
 
   private final InvertedValue INVERSION = InvertedValue.CounterClockwise_Positive;
 
-  private final double CRUISE_VELOCITY_RPM = 45; // cautious
-  private final double ACCELERATION_RPM = 10;
+  private final double CRUISE_VELOCITY_RPM = 125; // caution to the wind!!!!!!!!
+  private final double ACCELERATION_RPM = 90;
 
   public ProductionElbowConfig() {
     // Unfortunately the with methods require us to instantiate a CANCoder object,
