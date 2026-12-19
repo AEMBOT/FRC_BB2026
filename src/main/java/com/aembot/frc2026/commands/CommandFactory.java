@@ -83,6 +83,7 @@ public final class CommandFactory {
     AEMLogger.recordOutput("/CommandFactory/atSetpoints", this.getArmAtTargets());
 
     SmartDashboard.putNumber("Elevator Offset (meters)", elevatorOffset);
+    SmartDashboard.putNumber("Elevator Sensed Position (meters)", elevatorSubsystem.getCurrentPosition());
   }
 
   public JoystickDriveCommand createDriveJoystickCmd(
