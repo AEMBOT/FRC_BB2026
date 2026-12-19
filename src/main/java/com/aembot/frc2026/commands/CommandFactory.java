@@ -29,7 +29,7 @@ public final class CommandFactory {
    */
   private enum ArmPosition {
     // FIXME measure
-    STOW(0, -144.316406),
+    STOW(0, -90.703125),
     INTAKE(0.2, 16),
     PLACE(1.08, 15.820313);
 
