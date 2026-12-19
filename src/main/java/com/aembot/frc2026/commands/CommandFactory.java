@@ -1,5 +1,9 @@
 package com.aembot.frc2026.commands;
 
+import java.util.function.DoubleSupplier;
+
+import org.opencv.core.Mat;
+
 import com.aembot.frc2026.constants.RobotRuntimeConstants;
 import com.aembot.frc2026.state.RobotStateYearly;
 import com.aembot.frc2026.subsystems.elbow.ElbowSubsystem;
@@ -42,6 +46,9 @@ public final class CommandFactory {
     }
   }
 
+  private double ELEVATOR_TEMP_OFFSET_DEADZONE = 0.1;
+  private double ELEVATOR_TEMP_OFFSET_MULTIPLIER = 0.15;
+
   private final DriveSubsystem driveSubsystem;
   private final ElevatorSubsystem elevatorSubsystem;
   private final ElbowSubsystem elbowSubsystem;
@@ -50,6 +57,7 @@ public final class CommandFactory {
   // private ArmPosition armPosition = ArmPosition.STOW;
 
   private double elevatorOffset = 0.0;
+  private double elevatorTempOffset = 0.0;
 
   private LogEntry<Double> elevatorOffsetLog =
       new LogEntry<>("CommandFactory/elevatorOffset", Double.class, () -> this.elevatorOffset);
@@ -121,7 +129,7 @@ public final class CommandFactory {
     // return new RunCommand(() -> this.armPosition = targetPose);
     return new ParallelCommandGroup(
             elevatorSubsystem.smartPositionSetpointCommand(
-                () -> targetPose.elevatorHeightM + elevatorOffset),
+                () -> targetPose.elevatorHeightM + elevatorOffset + elevatorTempOffset),
             elbowSubsystem.smartPositionSetpointCommand(() -> targetPose.elbowPitchDeg))
         .withName(targetPose.name());
 
@@ -168,5 +176,11 @@ public final class CommandFactory {
 
   public Command offsetElevatorDown() {
     return new RunCommand(() -> this.elevatorOffset -= 0.1 / 50);
+  }
+
+  public Command tempOffsetElevator(DoubleSupplier offsetAxis) {
+    return new RunCommand(() -> {
+      if (Math.abs(offsetAxis.getAsDouble()) > ELEVATOR_TEMP_OFFSET_DEADZONE) elevatorTempOffset = offsetAxis.getAsDouble() * ELEVATOR_TEMP_OFFSET_MULTIPLIER;
+    });
   }
 }
