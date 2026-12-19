@@ -20,7 +20,6 @@ import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-
 import java.util.ArrayList;
 import java.util.function.DoubleSupplier;
 
@@ -189,7 +188,8 @@ public final class CommandFactory {
           }
 
           elevatorTempOffsetDebounceArray.add(latestOffset);
-          if (elevatorTempOffsetDebounceArray.size() > 10) elevatorTempOffsetDebounceArray.remove(0);
+          if (elevatorTempOffsetDebounceArray.size() > 10)
+            elevatorTempOffsetDebounceArray.remove(0);
 
           double average = 0;
           for (Double offset : elevatorTempOffsetDebounceArray) {
