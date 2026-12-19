@@ -22,6 +22,7 @@ import java.util.List;
 public class ProductionElevatorConfig {
   private final String SUBSYSTEM_NAME = "ElevatorSubsystem";
 
+  // TODO unlimit...?
   private final double MAX_HEIGHT_METERS = 1.233359;
   private final double MIN_HEIGHT_METERS = 0;
 

@@ -13,17 +13,13 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import edu.wpi.first.wpilibj2.command.DeferredCommand;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
-import edu.wpi.first.wpilibj2.command.RepeatCommand;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
-import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
+import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import java.util.Set;
 
 public final class CommandFactory {
   /**
@@ -35,8 +31,7 @@ public final class CommandFactory {
     // FIXME measure
     STOW(0, -146.25),
     INTAKE(0.2, 16),
-    PLACE_LOW(0.4, 0),
-    PLACE_HIGH(1.08, 15.820313);
+    PLACE(1.08, 15.820313);
 
     public final double elevatorHeightM;
     public final double elbowPitchDeg;
@@ -52,7 +47,7 @@ public final class CommandFactory {
   private final ElbowSubsystem elbowSubsystem;
   private final IntakeRollerSubsystem intakeSubsystem;
 
-  private ArmPosition placePosition = ArmPosition.PLACE_LOW;
+  // private ArmPosition armPosition = ArmPosition.STOW;
 
   private double elevatorOffset = 0.0;
 
@@ -72,11 +67,22 @@ public final class CommandFactory {
     // for test purposes
     new Trigger(DriverStation::isEnabled)
         .onTrue(new InstantCommand(() -> this.elevatorOffset = 0.0));
+
+    elevatorSubsystem.setDefaultCommand(
+        elevatorSubsystem
+            .smartPositionSetpointCommand(() -> ArmPosition.STOW.elevatorHeightM + elevatorOffset)
+            .withName("ElevatorDefaultStow"));
+    elbowSubsystem.setDefaultCommand(
+        elbowSubsystem
+            .smartPositionSetpointCommand(() -> ArmPosition.STOW.elbowPitchDeg)
+            .withName("ElbowDefaultStow"));
   }
 
   public void logCommands() {
     AEMLogger.recordOutput("/CommandFactory/elevatorOffset", elevatorOffset);
     AEMLogger.recordOutput("/CommandFactory/atSetpoints", this.getArmAtTargets());
+
+    SmartDashboard.putNumber("Elevator Offset (meters)", elevatorOffset);
   }
 
   public JoystickDriveCommand createDriveJoystickCmd(
@@ -103,14 +109,6 @@ public final class CommandFactory {
   }
 
   /**
-   * Waits for a short time for the setpoints to update before waiting for the arm joints to reach
-   * their target poses
-   */
-  private Command waitForArmAtTargets() {
-    return new WaitCommand(2 / 20).andThen(new WaitUntilCommand(this::getArmAtTargets));
-  }
-
-  /**
    * Shrimple command to move the arm to the given target pose. Moves the elbow into stow for
    * elevator transit, before moving it back out for the final position
    *
@@ -118,8 +116,10 @@ public final class CommandFactory {
    * @return
    */
   private Command armToPose(ArmPosition targetPose) {
+    // return new RunCommand(() -> this.armPosition = targetPose);
     return new ParallelCommandGroup(
-            elevatorSubsystem.smartPositionSetpointCommand(() -> targetPose.elevatorHeightM),
+            elevatorSubsystem.smartPositionSetpointCommand(
+                () -> targetPose.elevatorHeightM + elevatorOffset),
             elbowSubsystem.smartPositionSetpointCommand(() -> targetPose.elbowPitchDeg))
         .withName(targetPose.name());
 
@@ -136,15 +136,6 @@ public final class CommandFactory {
   }
 
   /**
-   * Intended for use as command finallyDo. Moves the arm to stow if there's no other pose intended.
-   */
-  private void endPose(boolean interrupted) {
-    if (!interrupted) {
-      CommandScheduler.getInstance().schedule(stow());
-    }
-  }
-
-  /**
    * @return A command to move the arm to stow
    */
   public Command stow() {
@@ -153,22 +144,8 @@ public final class CommandFactory {
 
   public Command intake() {
     return armToPose(ArmPosition.INTAKE)
-        .alongWith(waitForArmAtTargets().andThen(intakeSubsystem.runRollerCommand()))
-        .finallyDo(this::endPose)
+        .alongWith(intakeSubsystem.runRollerCommand())
         .withName("intake");
-  }
-
-  private Command placeImpl(ArmPosition pose) {
-    // if we get vision i can add outtake here
-    return armToPose(pose).alongWith(waitForArmAtTargets().finallyDo(this::endPose));
-  }
-
-  public Command placeHigh() {
-    return placeImpl(ArmPosition.PLACE_HIGH);
-  }
-
-  public Command placeLow() {
-    return placeImpl(ArmPosition.PLACE_LOW);
   }
 
   // public Command place() {
@@ -180,32 +157,14 @@ public final class CommandFactory {
 
   public Command place() {
     // funni recursion shenanigans so i'll change position if the op changes it while up
-    return new DeferredCommand(
-        () -> {
-          ArmPosition initPose = placePosition;
-
-          return placeImpl(initPose)
-              .onlyWhile(() -> initPose != placePosition)
-              .andThen(this.place());
-        },
-        Set.of(elevatorSubsystem, elbowSubsystem));
-  }
-
-  public Command setPlaceHigh() {
-    return new InstantCommand(() -> this.placePosition = ArmPosition.PLACE_HIGH);
-  }
-
-  public Command setPlaceLow() {
-    return new InstantCommand(() -> this.placePosition = ArmPosition.PLACE_LOW);
+    return armToPose(ArmPosition.PLACE);
   }
 
   public Command offsetElevatorUp() {
-    return new RepeatCommand(
-        new InstantCommand(() -> this.elevatorOffset += 0.1 / 20).andThen(new WaitCommand(1 / 20)));
+    return new RunCommand(() -> this.elevatorOffset += 0.1 / 50);
   }
 
   public Command offsetElevatorDown() {
-    return new RepeatCommand(
-        new InstantCommand(() -> this.elevatorOffset -= 0.1 / 20).andThen(new WaitCommand(1 / 20)));
+    return new RunCommand(() -> this.elevatorOffset -= 0.1 / 50);
   }
 }

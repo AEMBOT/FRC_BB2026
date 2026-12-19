@@ -50,23 +50,23 @@ public class IntakeRollerSubsystem
   }
 
   public Command runRollerCommand() {
-    return voltageCommand(() -> config.kIntakeVoltage);
+    return voltageCommand(() -> config.kIntakeVoltage).withName("runRoller");
   }
 
   public Command stopRollerCommand() {
-    return voltageCommand(() -> 0);
+    return voltageCommand(() -> 0).withName("stopRoller");
   }
 
   public Command reverseRollerCommand() {
     config.checkOptional(config.kReverseVoltage, "kReverseVoltage", "reverseRollerCommand");
 
-    return voltageCommand(() -> config.kReverseVoltage);
+    return voltageCommand(() -> config.kReverseVoltage).withName("reverseRoller");
   }
 
   public Command holdRollerCommand() {
     config.checkOptional(config.kHoldVoltage, "kReverseVoltage", "holdRollerCommand");
 
-    return voltageCommand(() -> config.kHoldVoltage);
+    return voltageCommand(() -> config.kHoldVoltage).withName("holdRoller");
   }
 
   private void updateState() {
