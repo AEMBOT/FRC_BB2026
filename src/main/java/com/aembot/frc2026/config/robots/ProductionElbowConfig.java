@@ -32,7 +32,7 @@ public class ProductionElbowConfig {
 
   // FIXME we gotta retune this for whatever new encoder offset we get
   private final double UPPER_STOP_DEG = 54.84375;
-  private final double LOWER_STOP_DEG = -152.929688;
+  private final double LOWER_STOP_DEG = -144.316406;
 
   private final double TOLERANCE_DEGREES = 5;
 
