@@ -1,5 +1,8 @@
 package com.aembot.frc2026.commands;
 
+import java.util.ArrayList;
+import java.util.function.DoubleSupplier;
+
 import com.aembot.frc2026.constants.RobotRuntimeConstants;
 import com.aembot.frc2026.state.RobotStateYearly;
 import com.aembot.frc2026.subsystems.elbow.ElbowSubsystem;
@@ -9,6 +12,7 @@ import com.aembot.lib.core.logging.log_entries.LogEntry;
 import com.aembot.lib.subsystems.drive.DriveSubsystem;
 import com.aembot.lib.subsystems.drive.commands.JoystickDriveCommand;
 import com.aembot.lib.subsystems.intake.generic.run.IntakeRollerSubsystem;
+
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -21,8 +25,6 @@ import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import java.util.ArrayList;
-import java.util.function.DoubleSupplier;
 
 public final class CommandFactory {
   /**
@@ -130,7 +132,38 @@ public final class CommandFactory {
     return new ParallelCommandGroup(
             elevatorSubsystem.smartPositionSetpointCommand(
                 () -> targetPose.elevatorHeightM + elevatorOffset + elevatorTempOffset),
-            new WaitCommand(1).andThen(elbowSubsystem.smartPositionSetpointCommand(() -> targetPose.elbowPitchDeg)))
+            
+                    elbowSubsystem.smartPositionSetpointCommand(() -> targetPose.elbowPitchDeg))
+        .withName(targetPose.name());
+
+    // return elbowSubsystem
+    //     .smartPositionSetpointCommand(() -> ArmPosition.STOW.elbowPitchDeg)
+    //     .withDeadline(waitForArmAtTargets())
+    //     .andThen(
+    //         elevatorSubsystem
+    //             .smartPositionSetpointCommand(() -> targetPose.elevatorHeightM + elevatorOffset)
+    //             .withDeadline(waitForArmAtTargets())
+    //             .andThen(
+    //                 elbowSubsystem.smartPositionSetpointCommand(() -> targetPose.elbowPitchDeg)))
+    //     .withName(targetPose.name());
+  }
+
+
+  /**
+   * Shrimple command to move the arm to the given target pose. Moves the elbow into stow for
+   * elevator transit, before moving it back out for the final position
+   *
+   * @param targetPose
+   * @return
+   */
+  private Command armToPoseSafe(ArmPosition targetPose) {
+    // return new RunCommand(() -> this.armPosition = targetPose);
+    return new ParallelCommandGroup(
+            elevatorSubsystem.smartPositionSetpointCommand(
+                () -> targetPose.elevatorHeightM + elevatorOffset + elevatorTempOffset),
+            new WaitCommand(1)
+                .andThen(
+                    elbowSubsystem.smartPositionSetpointCommand(() -> targetPose.elbowPitchDeg)))
         .withName(targetPose.name());
 
     // return elbowSubsystem
@@ -167,7 +200,7 @@ public final class CommandFactory {
 
   public Command place() {
     // funni recursion shenanigans so i'll change position if the op changes it while up
-    return armToPose(ArmPosition.PLACE);
+    return armToPoseSafe(ArmPosition.PLACE);
   }
 
   public Command offsetElevatorUp() {
